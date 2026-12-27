@@ -10,14 +10,14 @@ on:
       not_before:
         type: string
         required: false
-  schedule:
-    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
+  # Automatic schedule paused at owner request; worker source retained.
 permissions: {}
 concurrency:
   group: ${{ github.event_name == 'schedule' && 'source-atlas-schedule-probe' || 'source-atlas-index-worker' }}
   cancel-in-progress: false
 jobs:
   index:
+    if: ${{ false }} # Paused at owner request, including manual continuation.
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
